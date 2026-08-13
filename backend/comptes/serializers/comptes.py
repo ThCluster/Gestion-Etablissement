@@ -13,7 +13,9 @@ class InscriptionSerializer(serializers.ModelSerializer):
         validators=[validate_password]
     )
 
-    password2 = serializers.CharField(write_only=True)
+    password2 = serializers.CharField(
+        write_only=True
+    )
 
     class Meta:
         model = Utilisateur
