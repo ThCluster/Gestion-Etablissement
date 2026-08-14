@@ -1,7 +1,7 @@
 # comptes/models.py
 from django.db import models
 from django.contrib.auth.models import AbstractUser
-from comptes.models.comptes import StandardModel
+from base.models.utils.standard_model import StandardModel
 
 class Role(models.TextChoices):
     ADMIN = 'admin', 'Administrateur'
@@ -18,7 +18,6 @@ class Utilisateur(AbstractUser, StandardModel):
     matricule = models.CharField(max_length=50, unique=True, blank=True, null=True)
     telephone = models.CharField(max_length=20, blank=True)
     photo = models.ImageField(upload_to='photos/', blank=True, null=True)
-    
     parent = models.ForeignKey(
         'self',
         on_delete=models.SET_NULL,

@@ -1,0 +1,100 @@
+/* Theme Override for Dark Navy Blue (#0e1179) */
+
+:root {
+  --primary-color: #0e1179;
+  --primary-light: #1a1a8c;
+  --text-light: #ffffff;
+  --text-muted: #d1d5db;
+  --border-light: rgba(255, 255, 255, 0.2);
+  --bg-hover: rgba(255, 255, 255, 0.1);
+}
+
+/* Global Overrides */
+body {
+  background-color: var(--primary-color);
+  color: var(--text-light);
+}
+
+/* Override Tailwind Colors for Pages */
+.min-h-screen {
+  background-color: var(--primary-color);
+}
+
+/* Cards and Containers */
+.bg-white {
+  background-color: var(--primary-light);
+  color: var(--text-light);
+}
+
+/* Text Colors */
+.text-gray-700,
+.text-gray-800,
+.text-slate-700,
+.text-slate-800 {
+  color: var(--text-light);
+}
+
+.text-gray-500,
+.text-gray-400,
+.text-slate-400,
+.text-slate-500 {
+  color: var(--text-muted);
+}
+
+.text-blue-900 {
+  color: var(--text-light);
+}
+
+/* Backgrounds */
+.bg-gray-100,
+.bg-slate-50 {
+  background-color: var(--bg-hover);
+}
+
+.bg-slate-800 {
+  background-color: rgba(14, 17, 121, 0.8);
+}
+
+/* Borders */
+.border-gray-300,
+.border-slate-100,
+.border-slate-200,
+.border-gray-100 {
+  border-color: var(--border-light);
+}
+
+/* Buttons */
+.bg-blue-900 {
+  background-color: white;
+  color: var(--primary-color);
+}
+
+.bg-blue-900:hover {
+  background-color: #f3f4f6;
+}
+
+/* Focus States */
+input:focus,
+textarea:focus {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: white;
+  color: white;
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Tables */
+tr:hover {
+  background-color: var(--bg-hover);
+}
+
+/* Special classes */
+.focus-within\:bg-white:focus-within {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.group-focus-within\:text-blue-500:focus-within {
+  color: #88ccff;
+}

@@ -4,7 +4,7 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from django.contrib.auth import authenticate
 
 from backend.comptes.models import Utilisateur, Role
-from backend.comptes.serializers.comptes import (
+from backend.comptes.serializers import (
     InscriptionSerializer,
     UtilisateurSerializer,
     LoginSerializer,

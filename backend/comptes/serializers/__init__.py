@@ -1,1 +1,3 @@
-from .comptes import InscriptionSerializer, UtilisateurSerializer, LoginSerializer
+from .inscription_serializer import InscriptionSerializer
+from .login_serializer import LoginSerializer
+from .utilisateur_serializer import UtilisateurSerializer

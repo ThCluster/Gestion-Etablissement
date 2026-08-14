@@ -1,1 +1,2 @@
-from .comptes import Utilisateur, Role
+from .comptes import Utilisateur
+from .comptes import Role

@@ -1,0 +1,308 @@
+### VARIABLES
+@baseUrl = http://127.0.0.1:8000
+@token = 
+
+### ============================================
+### AUTH - JWT TOKEN
+### ============================================
+
+### GET Token
+POST {{baseUrl}}/api/token/
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "password"
+}
+
+### Refresh Token
+POST {{baseUrl}}/api/token/refresh/
+Content-Type: application/json
+
+{
+  "refresh": "{{token}}"
+}
+
+### ============================================
+### COMPTES (Users)
+### ============================================
+
+### GET - List all users
+GET {{baseUrl}}/api/utilisateurs/
+Authorization: Bearer {{token}}
+
+### POST - Create user (register)
+POST {{baseUrl}}/api/utilisateurs/
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "username": "newuser",
+  "email": "newuser@example.com",
+  "first_name": "John",
+  "last_name": "Doe",
+  "password": "password123",
+  "role": "STUDENT"
+}
+
+### GET - Get user by ID
+GET {{baseUrl}}/api/utilisateurs/1/
+Authorization: Bearer {{token}}
+
+### PATCH - Update user partially
+PATCH {{baseUrl}}/api/utilisateurs/1/
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "email": "newemail@example.com"
+}
+
+### PUT - Update user completely
+PUT {{baseUrl}}/api/utilisateurs/1/
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "username": "newusername",
+  "email": "newemail@example.com",
+  "first_name": "Jane",
+  "last_name": "Smith",
+  "role": "STUDENT"
+}
+
+### ============================================
+### INSCRIPTIONS (Registration)
+### ============================================
+
+### GET - List all registrations
+GET {{baseUrl}}/api/inscriptions/
+Authorization: Bearer {{token}}
+
+### POST - Create registration (user signup)
+POST {{baseUrl}}/api/inscriptions/
+Content-Type: application/json
+
+{
+  "username": "student1",
+  "email": "student1@example.com",
+  "first_name": "Marie",
+  "last_name": "Dupont",
+  "password": "password123",
+  "password_confirm": "password123"
+}
+
+### GET - Get registration by ID
+GET {{baseUrl}}/api/inscriptions/1/
+Authorization: Bearer {{token}}
+
+### ============================================
+### LOGIN
+### ============================================
+
+### GET - Login endpoint (check status)
+GET {{baseUrl}}/api/login/
+Authorization: Bearer {{token}}
+
+### POST - User login
+POST {{baseUrl}}/api/login/
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "password"
+}
+
+### ============================================
+### ECOLE (School)
+### ============================================
+
+### GET - List all filieres
+GET {{baseUrl}}/api/filieres/
+Authorization: Bearer {{token}}
+
+### POST - Create filiere
+POST {{baseUrl}}/api/filieres/
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nom": "Terminale S",
+  "description": "Scientifique"
+}
+
+### GET - Get filiere by ID
+GET {{baseUrl}}/api/filieres/1/
+Authorization: Bearer {{token}}
+
+### GET - List all classes
+GET {{baseUrl}}/api/classes/
+Authorization: Bearer {{token}}
+
+### POST - Create class
+POST {{baseUrl}}/api/classes/
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nom": "TS1",
+  "filiere": 1,
+  "effectif": 30
+}
+
+### GET - Get class by ID
+GET {{baseUrl}}/api/classes/1/
+Authorization: Bearer {{token}}
+
+### ============================================
+### FINANCE (Payments)
+### ============================================
+
+### GET - List all payments
+GET {{baseUrl}}/api/paiements/
+Authorization: Bearer {{token}}
+
+### POST - Create payment
+POST {{baseUrl}}/api/paiements/
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "utilisateur": 1,
+  "montant": 50000,
+  "motif": "Frais de scolarité",
+  "date_paiement": "2025-01-15"
+}
+
+### GET - Get payment by ID
+GET {{baseUrl}}/api/paiements/1/
+Authorization: Bearer {{token}}
+
+### GET - List all receipts
+GET {{baseUrl}}/api/recus/
+Authorization: Bearer {{token}}
+
+### POST - Create receipt
+POST {{baseUrl}}/api/recus/
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "paiement": 1,
+  "numero": "REC001",
+  "date_emission": "2025-01-15"
+}
+
+### GET - Get receipt by ID
+GET {{baseUrl}}/api/recus/1/
+Authorization: Bearer {{token}}
+
+### ============================================
+### GRADES (Courses & Grades)
+### ============================================
+
+### GET - List all courses (matieres)
+GET {{baseUrl}}/api/matieres/
+Authorization: Bearer {{token}}
+
+### POST - Create course
+POST {{baseUrl}}/api/matieres/
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "nom": "Mathématiques",
+  "coefficient": 5,
+  "classe": 1
+}
+
+### GET - Get course by ID
+GET {{baseUrl}}/api/matieres/1/
+Authorization: Bearer {{token}}
+
+### GET - List all grades (notes)
+GET {{baseUrl}}/api/notes/
+Authorization: Bearer {{token}}
+
+### POST - Create grade
+POST {{baseUrl}}/api/notes/
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "utilisateur": 1,
+  "matiere": 1,
+  "note": 16.5,
+  "trimestre": "TRIMESTRE_1"
+}
+
+### GET - Get grade by ID
+GET {{baseUrl}}/api/notes/1/
+Authorization: Bearer {{token}}
+
+### ============================================
+### ATTENDANCE (Absences)
+### ============================================
+
+### GET - List all absences
+GET {{baseUrl}}/api/absences/
+Authorization: Bearer {{token}}
+
+### POST - Create absence
+POST {{baseUrl}}/api/absences/
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "utilisateur": 1,
+  "date": "2025-01-15",
+  "justifiee": false
+}
+
+### GET - Get absence by ID
+GET {{baseUrl}}/api/absences/1/
+Authorization: Bearer {{token}}
+
+### ============================================
+### APP ROUTES (Alternative paths with includes)
+### ============================================
+
+### GET - List filieres via ecole app
+GET {{baseUrl}}/api/ecole/filieres/
+Authorization: Bearer {{token}}
+
+### GET - List classes via ecole app
+GET {{baseUrl}}/api/ecole/classes/
+Authorization: Bearer {{token}}
+
+### GET - List payments via finance app
+GET {{baseUrl}}/api/finance/paiements/
+Authorization: Bearer {{token}}
+
+### GET - List receipts via finance app
+GET {{baseUrl}}/api/finance/recus/
+Authorization: Bearer {{token}}
+
+### GET - List absences via attendances app
+GET {{baseUrl}}/api/attendances/absences/
+Authorization: Bearer {{token}}
+
+### GET - List registrations via register app
+GET {{baseUrl}}/api/register/inscriptions/
+Authorization: Bearer {{token}}
+
+### ============================================
+### REPORTS (Rapports)
+### ============================================
+
+### GET - Generate student bulletin
+GET {{baseUrl}}/api/rapport/bulletin/1/
+Authorization: Bearer {{token}}
+
+### GET - Generate student certificate
+GET {{baseUrl}}/api/rapport/certificat/1/
+Authorization: Bearer {{token}}
+
+### GET - Generate payment receipt
+GET {{baseUrl}}/api/rapport/recu/1/
+Authorization: Bearer {{token}}

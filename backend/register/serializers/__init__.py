@@ -1,1 +1,1 @@
-from .register import InscriptionSerializer
+from .inscription_serializer import InscriptionSerializer

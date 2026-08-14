@@ -32,25 +32,25 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen bg-blue-900 flex items-center justify-center">
-      <div className="bg-white rounded-2xl shadow-xl p-10 w-full max-w-md">
-        <h1 className="text-3xl font-bold text-blue-900 text-center mb-2">Système Scolaire</h1>
-        <p className="text-center text-gray-500 mb-8">Connexion</p>
-        {error && <div className="bg-red-100 text-red-700 p-3 rounded-lg mb-4 text-center">{error}</div>}
+    <div className="min-h-screen bg-[#0e1179] flex items-center justify-center">
+      <div className="bg-[#0e1179] border-2 border-white rounded-2xl shadow-xl p-10 w-full max-w-md">
+        <h1 className="text-3xl font-bold text-white text-center mb-2">Système Scolaire</h1>
+        <p className="text-center text-gray-200 mb-8">Connexion</p>
+        {error && <div className="bg-red-500/20 text-red-200 p-3 rounded-lg mb-4 text-center border border-red-500/50">{error}</div>}
         <form onSubmit={handleLogin} className="space-y-5">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Nom d'utilisateur</label>
+            <label className="block text-sm font-medium text-white mb-1">Nom d'utilisateur</label>
             <input type="text" value={username} onChange={(e) => setUsername(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-white/30 bg-white/10 text-white rounded-lg px-4 py-3 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-white focus:bg-white/20 transition"
               placeholder="username" required />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Mot de passe</label>
+            <label className="block text-sm font-medium text-white mb-1">Mot de passe</label>
             <input type="password" value={password} onChange={(e) => setPassword(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-white/30 bg-white/10 text-white rounded-lg px-4 py-3 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-white focus:bg-white/20 transition"
               placeholder="••••••••" required />
           </div>
-          <button type="submit" className="w-full bg-blue-900 text-white py-3 rounded-lg font-semibold hover:bg-blue-800 transition">
+          <button type="submit" className="w-full bg-white text-[#0e1179] py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
             Se connecter
           </button>
         </form>

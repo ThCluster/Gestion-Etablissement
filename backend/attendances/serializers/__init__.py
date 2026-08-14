@@ -1,1 +1,1 @@
-from .attendances import AttendanceSerializer
+from .attendance_serializer import AttendanceSerializer

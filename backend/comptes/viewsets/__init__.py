@@ -1,13 +1,9 @@
-# backend/comptes/viewsets/__init__.py
-
-from .comptes import (
-    UtilisateurViewSet,
-    InscriptionViewSet,
-    LoginViewSet
-)
+from .inscription_viewset import InscriptionViewSet
+from .login_viewset import LoginViewSet
+from .utilisateur_viewset import UtilisateurViewSet
 
 __all__ = [
-    'UtilisateurViewSet',
     'InscriptionViewSet',
     'LoginViewSet',
+    'UtilisateurViewSet',
 ]
