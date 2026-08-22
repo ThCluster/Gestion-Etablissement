@@ -1,4 +1,4 @@
-export type UserRole = 'admin' | 'teacher' | 'student'
+export type UserRole = 'admin' | 'enseignant' | 'eleve' | 'parent'
 
 export interface User {
   id: string
@@ -7,6 +7,14 @@ export interface User {
   lastName: string
   role: UserRole
   avatar?: string
+  phone?: string
+  matricule?: string | null
+  className?: string | null
+  average?: number | null
+  absencesCount?: number | null
+  paymentStatus?: string | null
+  subjectsTeaching?: string[] | null
+  classesTeaching?: string[] | null
 }
 
 export interface LoginCredentials {

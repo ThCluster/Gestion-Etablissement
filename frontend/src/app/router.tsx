@@ -1,6 +1,7 @@
 import { createBrowserRouter, type RouteObject } from 'react-router-dom'
 import { lazy, Suspense, type ComponentType } from 'react'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
+import { ProtectedRoute } from '@/features/auth'
 
 // ═══ Lazy Loading Helper ═══
 function withSuspense<T extends object>(
@@ -39,7 +40,11 @@ const NotFoundPage = withSuspense(() => import('@/pages/not-found/NotFoundPage')
 const routes: RouteObject[] = [
   {
     path: '/',
-    element: <MainLayout />,
+    element: (
+      <ProtectedRoute>
+        <MainLayout />
+      </ProtectedRoute>
+    ),
     children: [
       { index: true, element: <HomePage /> },
       { path: 'students', element: <StudentsPage /> },
@@ -60,3 +65,4 @@ const routes: RouteObject[] = [
 ]
 
 export const router = createBrowserRouter(routes)
+

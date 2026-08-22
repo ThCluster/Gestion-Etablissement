@@ -1,18 +1,10 @@
 import type { LoginCredentials, RegisterData, AuthResponse, User } from '../types'
+import { mapUser, type BackendUser } from '@/api/apiHelpers'
 
 const API_BASE = '/api'
 
-// TODO: Replace with real API calls when backend is connected
-const MOCK_USER: User = {
-  id: '1',
-  email: 'admin@educonnect.fr',
-  firstName: 'Admin',
-  lastName: 'Principal',
-  role: 'admin',
-}
-
 export async function login(credentials: LoginCredentials): Promise<AuthResponse> {
-  const res = await fetch(`${API_BASE}/token/`, {
+  const res = await fetch(`${API_BASE}/login/`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -22,34 +14,42 @@ export async function login(credentials: LoginCredentials): Promise<AuthResponse
   })
 
   if (!res.ok) {
-    throw new Error('Identifiants invalides. Veuillez réessayer.')
+    const data = await res.json().catch(() => ({}))
+    throw new Error(data.error ?? 'Identifiants invalides. Veuillez réessayer.')
   }
 
   const data = await res.json()
   return {
-    user: data.user ?? MOCK_USER,
+    user: mapUser(data.user) as User,
     accessToken: data.access,
     refreshToken: data.refresh,
   }
 }
 
 export async function register(data: RegisterData): Promise<AuthResponse> {
-  const res = await fetch(`${API_BASE}/register/`, {
+  const res = await fetch(`${API_BASE}/inscriptions/`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data),
+    body: JSON.stringify({
+      username: data.email.split('@')[0],
+      email: data.email,
+      first_name: data.firstName,
+      last_name: data.lastName,
+      role: data.role,
+      password: data.password,
+      password2: data.password,
+    }),
   })
 
   if (!res.ok) {
     throw new Error("Erreur lors de l'inscription. Veuillez réessayer.")
   }
 
-  const result = await res.json()
-  return {
-    user: result.user ?? MOCK_USER,
-    accessToken: result.access,
-    refreshToken: result.refresh,
-  }
+  await res.json()
+
+  // Le backend inscription ne retourne pas de tokens,
+  // on se connecte automatiquement après inscription
+  return login({ email: data.email, password: data.password })
 }
 
 export async function getCurrentUser(): Promise<User> {
@@ -62,7 +62,8 @@ export async function getCurrentUser(): Promise<User> {
 
   if (!res.ok) throw new Error('Impossible de récupérer le profil utilisateur.')
 
-  return res.json()
+  const data: BackendUser = await res.json()
+  return mapUser(data) as User
 }
 
 export function logout(): void {
