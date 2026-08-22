@@ -1,4 +1,5 @@
 from rest_framework import status, viewsets
+from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 
@@ -10,9 +11,17 @@ class UtilisateurViewSet(viewsets.ViewSet):
     """
     GET /api/utilisateurs/              → profil de l'utilisateur connecté
     GET /api/utilisateurs/?role=eleve   → liste filtrée (admin/enseignant seulement)
+    GET /api/utilisateurs/me/           → profil de l'utilisateur connecté
     """
 
     permission_classes = [IsAuthenticated]
+
+    @action(detail=False, methods=["get"], url_path="me")
+    def me(self, request):
+        """GET /api/utilisateurs/me/ — profil de l'utilisateur connecté."""
+        serializer = UtilisateurSerializer(request.user)
+        return Response(serializer.data)
+
 
     def list(self, request):
         user = request.user
