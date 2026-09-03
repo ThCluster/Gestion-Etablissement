@@ -13,7 +13,7 @@ class Filiere(StandardModel):
         return self.nom
 
 class Classe(StandardModel):
-    class Meta:
+    class Meta: 
         ordering = ['nom']
     nom = models.CharField(max_length=50)
     filiere = models.ForeignKey(
