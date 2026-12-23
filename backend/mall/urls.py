@@ -16,7 +16,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
 
     # API principale
-    path("api/", include("backend.api.urls")),
+        path("api/", include("backend.api.urls")),
 
     # Rapports
     path("api/rapport/", include("backend.rapport.urls")),
